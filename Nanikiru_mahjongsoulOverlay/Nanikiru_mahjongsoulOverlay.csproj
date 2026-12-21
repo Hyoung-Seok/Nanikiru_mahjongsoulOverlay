@@ -9,4 +9,8 @@
     <RootNamespace>Nanikiru_mahjongsoulOverlay</RootNamespace>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Folder Include="MatchLog\" />
+  </ItemGroup>
+
 </Project>
