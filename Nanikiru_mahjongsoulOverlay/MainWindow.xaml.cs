@@ -1,4 +1,5 @@
 ﻿using Nanikiru_mahjongsoulOverlay.Scripts.MatchLog;
+using System.Diagnostics;
 using System.Windows;
 
 namespace Nanikiru_mahjongsoulOverlay;
@@ -18,8 +19,10 @@ public partial class MainWindow : Window
         Closed += (s, e) => _downloader.Stop();
     }
 
-    private void OnPaipuDetected(string paipuId)
+    private void OnPaipuDetected(string url)
     {
-        MessageBox.Show($"Detected Paipu ID: {paipuId}");
+        var window = new MortalReviewWindow(url);
+        window.ReportReady += reportUrl => Debug.WriteLine($"리포트 준비 완료: {reportUrl}");
+        window.Show();
     }
 }

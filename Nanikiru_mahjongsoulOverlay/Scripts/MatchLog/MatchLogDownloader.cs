@@ -12,7 +12,7 @@ namespace Nanikiru_mahjongsoulOverlay.Scripts.MatchLog
 
         private DispatcherTimer? _timer;
         private bool _isRunning;
-        private string _lastText;
+        private string _lastText = "";
 
         public void Start(Window window)
         {
@@ -54,8 +54,22 @@ namespace Nanikiru_mahjongsoulOverlay.Scripts.MatchLog
                 return;
             }
 
-            if(TryParsePaipuId(text, out var id))
-                PaipuDetected?.Invoke(id);
+            if(TryGetMahjongSoulUrl(text, out var url))
+                PaipuDetected?.Invoke(url);
+        }
+
+        public static bool TryGetMahjongSoulUrl(string text, out string url)
+        {
+            var match = Regex.Match(text, @"https://\S+?[?&]paipu=[^&#\s]+");
+
+            if(match.Success)
+            {
+                url = match.Value;
+                return true;
+            }
+
+            url = "";
+            return false;
         }
 
         public static bool TryParsePaipuId(string text, out string paipuId)
